@@ -12,23 +12,26 @@
         <transition name="transition" mode="out-in">
             <div class="stats" v-if="stats != null">
                 <div class="stat">
-                    <h4 class="stat-title">Users (ranked)</h4>
+                    <h4 class="stat-title">Daily/Monthly/Total Users</h4>
                     <p class="stat-value">
-                        <Number :value="stats['userCount']" />
-                        (<Number :value="stats['rankedUserCount']" />)
+                        <Number :value="stats['dailyUserCount']" />
+                        / <Number :value="stats['monthlyUserCount']" />
+                        / <Number :value="stats['userCount']" />
                     </p>
                 </div>
                 <div class="stat">
-                    <h4 class="stat-title">Maps (ranked)</h4>
+                    <h4 class="stat-title">Total Maps (ranked)</h4>
                     <p class="stat-value">
                         <Number :value="stats['mapCount']" />
                         (<Number :value="stats['rankedMapCount']" />)
                     </p>
                 </div>
                 <div class="stat">
-                    <h4 class="stat-title">Matches played</h4>
+                    <h4 class="stat-title">Daily/Monthly/Total Matches</h4>
                     <p class="stat-value">
-                        <Number :value="stats['matchCount']" />
+                        <Number :value="stats['dailyMatchCount']" />
+                        / <Number :value="stats['monthlyMatchCount']" />
+                        / <Number :value="stats['matchCount']" />
                     </p>
                 </div>
             </div>
