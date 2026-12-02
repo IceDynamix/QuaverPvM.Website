@@ -11,26 +11,24 @@
 
   <meta property="og:title" content="QuaverPvM" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="<%= BASE_URL %>favicon.png">
-  <meta property="og:url" content="<%= BASE_URL %>" />
+  <meta property="og:image" content="/favicon.png">
+  <meta property="og:url" content="/" />
   <meta property="og:description" content="The ultimate Player vs. Map experience based on Quaver" />
 
   <link rel="preconnect" href="https://qpvmapi.icedynamix.moe">
-  <link rel="icon" href="<%= BASE_URL %>favicon.png">
+  <link rel="icon" href="/favicon.png">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link href="/static/css/style.css?v=<%= htmlWebpackPlugin.options.version %>" rel="stylesheet">
-  <title>
-    <%= htmlWebpackPlugin.options.title %>
-  </title>
+  <link href="/static/css/style.css?v=%APP_VERSION%" rel="stylesheet">
+  <title>QuaverPvM</title>
 </head>
 
 <body>
   <noscript>
-    <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled.
+    <strong>We're sorry but QuaverPvM doesn't work properly without JavaScript enabled.
         Please enable it to continue.</strong>
   </noscript>
   <div id="app"></div>
-  <!-- built files will be auto injected -->
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

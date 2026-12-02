@@ -1,34 +1,39 @@
 <template>
-    <div v-if="loading">
-        <Spinner />
-    </div>
-    <div v-else-if="!map">Map not found</div>
-    <div v-else>
-        <div class="content">
-            <div class="map">
-                <Map :map="map" />
-            </div>
-            <hr />
-            <div class="qlink">
-                <router-link :to="`/map/${map.mapId}`">
-                    All map rates
-                </router-link>
-            </div>
-            <hr />
-            <h3>Rating Plot</h3>
-            <div class="content" v-if="map.history && map.history.length > 0">
-                <RatingPlot :datapoints="map.history" :height="100" />
-            </div>
-            <div v-else class="content">No datapoints to plot...</div>
-            <hr />
-            <div class="qlink">
-                <a
-                    :href="`https://quavergame.com/mapset/map/${map.mapId}`"
-                    target="_blank"
-                    rel="noopener noreferrer"
+    <div class="map-rate-view">
+        <div v-if="loading">
+            <Spinner />
+        </div>
+        <div v-else-if="!map">Map not found</div>
+        <div v-else>
+            <div class="content">
+                <div class="map">
+                    <Map :map="map" />
+                </div>
+                <hr />
+                <div class="qlink">
+                    <router-link :to="`/map/${map.mapId}`">
+                        All map rates
+                    </router-link>
+                </div>
+                <hr />
+                <h3>Rating Plot</h3>
+                <div
+                    class="content"
+                    v-if="map.history && map.history.length > 0"
                 >
-                    Map on quavergame.com
-                </a>
+                    <RatingPlot :datapoints="map.history" :height="100" />
+                </div>
+                <div v-else class="content">No datapoints to plot...</div>
+                <hr />
+                <div class="qlink">
+                    <a
+                        :href="`https://quavergame.com/mapset/map/${map.mapId}`"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Map on quavergame.com
+                    </a>
+                </div>
             </div>
         </div>
     </div>

@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import config from "../../config/config";
+import config from "../../config/config.js";
 import Banner from "./Banner.vue";
 import Navbar from "./Navbar.vue";
 
@@ -52,7 +52,7 @@ export default {
             return config.apiUrl + "/logout";
         },
         inProduction() {
-            return process.env.NODE_ENV === "production";
+            return import.meta.env.PROD;
         },
     },
 };

@@ -4,13 +4,13 @@
             <div class="leaderboard-nav">
                 <div>
                     <router-link
-                        :to="{ query: { ...this.$route.query, full: true } }"
-                        v-if="this.full == false"
+                        :to="{ query: { ...$route.query, full: true } }"
+                        v-if="full == false"
                     >
                         Ranked
                     </router-link>
                     <router-link
-                        :to="{ query: { ...this.$route.query, full: false } }"
+                        :to="{ query: { ...$route.query, full: false } }"
                         v-else
                     >
                         Unranked
@@ -19,15 +19,15 @@
                 <div>
                     <router-link
                         :to="{
-                            query: { ...this.$route.query, allRates: true },
+                            query: { ...$route.query, allRates: true },
                         }"
-                        v-if="this.allRates == false"
+                        v-if="allRates == false"
                     >
                         No-rate
                     </router-link>
                     <router-link
                         :to="{
-                            query: { ...this.$route.query, allRates: false },
+                            query: { ...$route.query, allRates: false },
                         }"
                         v-else
                     >

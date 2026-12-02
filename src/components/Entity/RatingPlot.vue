@@ -1,56 +1,85 @@
+<template>
+    <Line :data="chartData" :options="chartOptions" :height="height" />
+</template>
+
 <script>
+import {
+    CategoryScale,
+    Chart as ChartJS,
+    Legend,
+    LineElement,
+    LinearScale,
+    PointElement,
+    Tooltip,
+} from "chart.js";
 import { Line } from "vue-chartjs";
 import { ratingToRank, rankToColor } from "@/ranks.js";
 
+ChartJS.register(
+    CategoryScale,
+    LinearScale,
+    PointElement,
+    LineElement,
+    Tooltip,
+    Legend
+);
+
 export default {
-    extends: Line,
-    props: ["datapoints"],
-    mounted() {
-        const reversed = [...this.datapoints].reverse();
-        const options = {
-            legend: { display: false },
-            scales: {
-                xAxes: [
+    components: { Line },
+    props: {
+        datapoints: Array,
+        height: Number,
+    },
+    computed: {
+        points() {
+            return [...(this.datapoints ?? [])].reverse();
+        },
+        chartData() {
+            return {
+                labels: this.points.map((dp) => dp.matchesPlayed),
+                datasets: [
                     {
-                        ticks: { fontFamily: "Lexend Deca" },
-                        gridLines: { display: false },
+                        label: "Rating",
+                        data: this.points.map((dp) =>
+                            Number(dp.rating.toFixed(0))
+                        ),
+                        fill: false,
+                        borderColor: "#aaaaaa",
+                        borderWidth: 1,
+                        pointHitRadius: 50,
+                        pointBackgroundColor: (ctx) =>
+                            rankToColor(
+                                ratingToRank(ctx.dataset.data[ctx.dataIndex])
+                            ),
+                        pointBorderColor: (ctx) =>
+                            rankToColor(
+                                ratingToRank(ctx.dataset.data[ctx.dataIndex])
+                            ),
                     },
                 ],
-                yAxes: [
-                    {
-                        ticks: { stepSize: 100, fontFamily: "Lexend Deca" },
-                        gridLines: { color: "#333333" },
-                    },
-                ],
-            },
-        };
-
-        const data = {
-            labels: reversed.map((dp) => dp.matchesPlayed),
-            datasets: [
-                {
-                    label: "Rating",
-                    data: reversed.map((dp) => dp.rating.toFixed(0)),
-                    fill: false,
-                    borderColor: "#aaaaaa",
-                    borderWidth: 1,
-                    pointHitRadius: 50,
-                    pointBackgroundColor: (ctx) =>
-                        rankToColor(
-                            ratingToRank(ctx.dataset.data[ctx.dataIndex])
-                        ),
-                    pointBorderColor: (ctx) =>
-                        rankToColor(
-                            ratingToRank(ctx.dataset.data[ctx.dataIndex])
-                        ),
+            };
+        },
+        chartOptions() {
+            return {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
                 },
-            ],
-        };
-
-        this.renderChart(data, options);
+                scales: {
+                    x: {
+                        ticks: { font: { family: "Lexend Deca" } },
+                        grid: { display: false },
+                    },
+                    y: {
+                        ticks: {
+                            stepSize: 100,
+                            font: { family: "Lexend Deca" },
+                        },
+                        grid: { color: "#333333" },
+                    },
+                },
+            };
+        },
     },
 };
 </script>
-
-<style>
-</style>

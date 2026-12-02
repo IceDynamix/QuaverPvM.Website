@@ -3,19 +3,23 @@
         <div class="container">
             <Header />
             <hr />
-            <transition name="transition" mode="out-in">
-                <router-view :key="$route.fullPath" />
-            </transition>
+            <router-view v-slot="{ Component }">
+                <transition name="transition" mode="out-in">
+                    <component :is="Component" :key="$route.fullPath" />
+                </transition>
+            </router-view>
             <hr />
         </div>
+        <ToastContainer />
     </div>
 </template>
 
 <script>
 import Header from "@/components/Elements/Header.vue";
+import ToastContainer from "@/components/Elements/ToastContainer.vue";
 
 export default {
-    components: { Header },
+    components: { Header, ToastContainer },
     created() {
         this.$store.dispatch("login");
     },

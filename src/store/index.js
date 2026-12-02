@@ -1,10 +1,8 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import { createLogger, createStore } from "vuex";
 import axios from "axios";
+import { toasted } from "@/toast.js";
 
-Vue.use(Vuex)
-
-export default new Vuex.Store({
+export default createStore({
     state: {
         user: null,
         match: null,
@@ -19,7 +17,7 @@ export default new Vuex.Store({
                 commit("setUser", { user });
             } catch (err) {
                 console.error(err.response.data.err);
-                Vue.toasted.show(err.response.data.err, { type: "error" });
+                toasted.show(err.response.data.err, { type: "error" });
             }
         },
         async fetchOngoingMatch({ commit }) {
@@ -33,7 +31,7 @@ export default new Vuex.Store({
                 }
             } catch (err) {
                 console.error(err.response.data.err);
-                Vue.toasted.show(err, { type: "error" });
+                toasted.show(err, { type: "error" });
             } finally {
                 commit("setMatchLoading", false);
             }
@@ -43,7 +41,7 @@ export default new Vuex.Store({
             try {
                 const { data } = await axios.get("match/new");
                 if (data.error) {
-                    Vue.toasted.show(data.error, { type: "error" });
+                    toasted.show(data.error, { type: "error" });
                 } else {
                     let { match, map } = data;
                     match.map = map;
@@ -66,7 +64,7 @@ export default new Vuex.Store({
         },
         setMatchLoading(state, loading) {
             state.loading = loading;
-        },
+        }
     },
-    plugins: process.env.NODE_ENV === "production" ? [] : [Vuex.createLogger()]
+    plugins: import.meta.env.DEV ? [createLogger()] : []
 })

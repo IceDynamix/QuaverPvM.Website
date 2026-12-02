@@ -1,26 +1,28 @@
 <template>
-    <div v-if="loading">
-        <Spinner />
-    </div>
-    <div v-else-if="maps.length === 0">Map not found</div>
-    <div v-else>
-        <div class="content">
-            <div
-                class="map"
-                v-for="map in maps"
-                :key="`${map.mapId}x${map.mapRate}`"
-            >
-                <Map :map="map" />
-            </div>
-            <hr />
-            <div class="qlink">
-                <a
-                    :href="`https://quavergame.com/mapset/map/${maps[0].mapId}`"
-                    target="_blank"
-                    rel="noopener noreferrer"
+    <div class="map-view">
+        <div v-if="loading">
+            <Spinner />
+        </div>
+        <div v-else-if="maps.length === 0">Map not found</div>
+        <div v-else>
+            <div class="content">
+                <div
+                    class="map"
+                    v-for="map in maps"
+                    :key="`${map.mapId}x${map.mapRate}`"
                 >
-                    Map on quavergame.com
-                </a>
+                    <Map :map="map" />
+                </div>
+                <hr />
+                <div class="qlink">
+                    <a
+                        :href="`https://quavergame.com/mapset/map/${maps[0].mapId}`"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Map on quavergame.com
+                    </a>
+                </div>
             </div>
         </div>
     </div>

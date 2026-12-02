@@ -88,7 +88,7 @@
 <script>
 import axios from "axios";
 import Number from "@/components/Elements/Number.vue";
-import config from "../config/config";
+import config from "../config/config.js";
 
 export default {
     components: { Number },

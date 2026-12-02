@@ -1,18 +1,15 @@
-import Vue from "vue"
-import VueRouter from "vue-router"
-import Home from "../views/Home.vue"
-import Faq from "../views/Faq.vue"
-import Play from "../views/Play.vue"
-import UserLeaderboards from "../views/UserLeaderboards.vue"
-import MapLeaderboards from "../views/MapLeaderboards.vue"
-import Random from "../views/Random.vue"
-import User from "../views/User.vue"
-import Map from "../views/Map.vue"
-import MapRate from "../views/MapRate.vue"
-import MapSearch from "../views/SearchMap.vue"
-import UserSearch from "../views/SearchUser.vue"
-
-Vue.use(VueRouter);
+import { createRouter, createWebHistory } from "vue-router";
+import Home from "@/views/Home.vue";
+import Faq from "@/views/Faq.vue";
+import Play from "@/views/Play.vue";
+import UserLeaderboards from "@/views/UserLeaderboards.vue";
+import MapLeaderboards from "@/views/MapLeaderboards.vue";
+import Random from "@/views/Random.vue";
+import User from "@/views/User.vue";
+import Map from "@/views/Map.vue";
+import MapRate from "@/views/MapRate.vue";
+import MapSearch from "@/views/SearchMap.vue";
+import UserSearch from "@/views/SearchUser.vue";
 
 const routes = [
     {
@@ -72,8 +69,8 @@ const routes = [
     }
 ]
 
-const router = new VueRouter({
-    mode: "history",
+const router = createRouter({
+    history: createWebHistory(import.meta.env.BASE_URL),
     routes
 })
 

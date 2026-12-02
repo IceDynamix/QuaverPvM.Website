@@ -37,11 +37,7 @@
                     <IconButton
                         icon="done"
                         button-text="CONFIRM"
-                        :click="
-                            () => {
-                                this.readTutorial = true;
-                            }
-                        "
+                        :click="confirmTutorial"
                     />
                 </div>
             </div>
@@ -68,6 +64,11 @@ export default {
     },
     data() {
         return { readTutorial: false };
+    },
+    methods: {
+        confirmTutorial() {
+            this.readTutorial = true;
+        },
     },
     computed: {
         user() {

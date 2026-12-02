@@ -38,9 +38,9 @@
 </template>
 
 <script>
-import IconButton from "../components/Elements/IconButton";
-import Spinner from "../components/Elements/Spinner";
-import Map from "../components/Entity/Map";
+import IconButton from "../components/Elements/IconButton.vue";
+import Spinner from "../components/Elements/Spinner.vue";
+import Map from "../components/Entity/Map.vue";
 import axios from "axios";
 
 export default {

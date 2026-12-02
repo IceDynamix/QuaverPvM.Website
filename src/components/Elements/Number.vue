@@ -1,21 +1,21 @@
 <template>
-    <animated-number
+    <AnimatedNumber
         :value="value"
         :duration="1000"
-        :formatValue="trim"
         :delay="100"
-        easing="easeInOutQuint"
+        :format-value="trim"
     />
 </template>
 
 <script>
-import AnimatedNumber from "animated-number-vue";
+import AnimatedNumber from "./AnimatedNumber.vue";
+
 export default {
-    props: {
-        value: Number,
-    },
     components: {
         AnimatedNumber,
+    },
+    props: {
+        value: Number,
     },
     methods: {
         trim: function (n) {

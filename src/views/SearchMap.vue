@@ -1,13 +1,13 @@
 <template>
     <div class="search">
         <input v-model="search" placeholder="Map Search Term" id="search" />
-        <div v-if="loading === true" key="loading">
+        <div v-if="loading === true">
             <Spinner />
         </div>
-        <div v-else-if="maps.length === 0" key="content" class="map">
+        <div v-else-if="maps.length === 0" class="map">
             <div v-if="search !== ''">No maps found</div>
         </div>
-        <div v-else key="content" class="map">
+        <div v-else class="map">
             <Map v-for="map in maps" :key="map.mapId" :map="map" />
         </div>
     </div>
