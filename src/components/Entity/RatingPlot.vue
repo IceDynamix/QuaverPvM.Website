@@ -6,7 +6,7 @@ export default {
     extends: Line,
     props: ["datapoints"],
     mounted() {
-        const reversed = this.datapoints.reverse();
+        const reversed = [...this.datapoints].reverse();
         const options = {
             legend: { display: false },
             scales: {
