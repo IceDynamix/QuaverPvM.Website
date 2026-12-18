@@ -106,8 +106,12 @@ export default {
         },
     },
     async created() {
-        const { data } = await axios.get("stats");
-        this.stats = data;
+        try {
+            const { data } = await axios.get("stats");
+            this.stats = data;
+        } catch {
+            // Unreachable API is shown globally by the status banner.
+        }
     },
 };
 </script>

@@ -2,13 +2,26 @@ import { createLogger, createStore } from "vuex";
 import axios from "axios";
 import { toasted } from "@/toast.js";
 
+function errorMessage(err) {
+    return err.response?.data?.err || err.response?.data?.error || err.message;
+}
+
 export default createStore({
     state: {
         user: null,
         match: null,
-        matchLoading: false
+        matchLoading: false,
+        apiUnreachable: false,
     },
     actions: {
+        async checkApi({ commit }) {
+            try {
+                await axios.get("/", { timeout: 5000 });
+                commit("setApiUnreachable", false);
+            } catch (err) {
+                commit("setApiUnreachable", !err.response);
+            }
+        },
         async login({ commit }) {
             try {
                 const { data: user } = await axios.get("me");
@@ -16,8 +29,9 @@ export default createStore({
 
                 commit("setUser", { user });
             } catch (err) {
-                console.error(err.response.data.err);
-                toasted.show(err.response.data.err, { type: "error" });
+                const message = errorMessage(err);
+                console.error(message);
+                if (err.response) toasted.show(message, { type: "error" });
             }
         },
         async fetchOngoingMatch({ commit }) {
@@ -30,8 +44,9 @@ export default createStore({
                     commit("setMatch", match);
                 }
             } catch (err) {
-                console.error(err.response.data.err);
-                toasted.show(err, { type: "error" });
+                const message = errorMessage(err);
+                console.error(message);
+                if (err.response) toasted.show(message, { type: "error" });
             } finally {
                 commit("setMatchLoading", false);
             }
@@ -48,14 +63,18 @@ export default createStore({
                     commit("setMatch", match);
                 }
             } catch (err) {
-                console.error(err.response.data.err);
-
+                const message = errorMessage(err);
+                console.error(message);
+                if (err.response) toasted.show(message, { type: "error" });
             } finally {
                 commit("setMatchLoading", false);
             }
         },
     },
     mutations: {
+        setApiUnreachable(state, unreachable) {
+            state.apiUnreachable = unreachable;
+        },
         setUser(state, { user }) {
             state.user = user;
         },

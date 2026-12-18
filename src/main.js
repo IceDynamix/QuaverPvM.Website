@@ -12,6 +12,22 @@ axios.defaults.baseURL = config.apiUrl;
 axios.defaults.withCredentials = true;
 axios.defaults.headers.common["Access-Control-Allow-Origin"] = "*";
 
+axios.interceptors.response.use(
+    (response) => {
+        if (store.state.apiUnreachable) {
+            store.commit("setApiUnreachable", false);
+        }
+        return response;
+    },
+    (error) => {
+        const unreachable = !error.response;
+        if (store.state.apiUnreachable !== unreachable) {
+            store.commit("setApiUnreachable", unreachable);
+        }
+        return Promise.reject(error);
+    },
+);
+
 const app = createApp(App);
 
 app.use(FloatingVue);

@@ -21,6 +21,13 @@
                 </div>
             </div>
         </div>
+        <div class="header-row" v-if="apiUnreachable">
+            <Banner
+                color="red"
+                icon="cloud_off"
+                content="The API is unreachable. Some features may not work."
+            />
+        </div>
         <div class="header-row" v-if="!inProduction">
             <Banner
                 color="yellow"
@@ -53,6 +60,9 @@ export default {
         },
         inProduction() {
             return import.meta.env.PROD;
+        },
+        apiUnreachable() {
+            return this.$store.state.apiUnreachable;
         },
     },
 };

@@ -20,8 +20,20 @@ import ToastContainer from "@/components/Elements/ToastContainer.vue";
 
 export default {
     components: { Header, ToastContainer },
+    data() {
+        return {
+            apiCheckInterval: null,
+        };
+    },
     created() {
         this.$store.dispatch("login");
+        this.$store.dispatch("checkApi");
+        this.apiCheckInterval = setInterval(() => {
+            this.$store.dispatch("checkApi");
+        }, 30000);
+    },
+    beforeUnmount() {
+        clearInterval(this.apiCheckInterval);
     },
 };
 </script>
